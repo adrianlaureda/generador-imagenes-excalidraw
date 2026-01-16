@@ -100,10 +100,25 @@ export default function ImageUploader({
   );
 
   return (
-    <div className="w-full">
-      <label className="block text-sm font-medium mb-2 text-foreground">
-        Reference Images ({images.length}/{maxImages})
-      </label>
+    <div className="w-full space-y-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center">
+            <svg className="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-stone-700">Imágenes de Referencia</p>
+            <p className="text-xs text-stone-400">{images.length} de {maxImages}</p>
+          </div>
+        </div>
+      </div>
 
       {images.length < maxImages && (
         <div
@@ -111,12 +126,12 @@ export default function ImageUploader({
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           className={`
-            border-2 border-dashed rounded-lg p-8 text-center cursor-pointer
-            transition-colors duration-200
+            relative border-2 border-dashed rounded-xl p-6 text-center cursor-pointer
+            transition-all duration-200
             ${
               isDragging
-                ? "border-blue-500 bg-blue-50 dark:bg-blue-950"
-                : "border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
+                ? "border-amber-400 bg-amber-50"
+                : "border-stone-200 hover:border-stone-300 hover:bg-stone-50"
             }
           `}
         >
@@ -125,13 +140,15 @@ export default function ImageUploader({
             accept="image/*"
             multiple
             onChange={handleInputChange}
-            className="hidden"
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             id="image-upload"
           />
-          <label htmlFor="image-upload" className="cursor-pointer">
-            <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center gap-2 pointer-events-none">
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
+              isDragging ? "bg-amber-100" : "bg-stone-100"
+            }`}>
               <svg
-                className="w-10 h-10 text-gray-400"
+                className={`w-6 h-6 transition-colors ${isDragging ? "text-amber-500" : "text-stone-400"}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -139,36 +156,43 @@ export default function ImageUploader({
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  strokeWidth={1.5}
+                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
                 />
               </svg>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Drop images here or click to upload
+            </div>
+            <div>
+              <p className="text-sm font-medium text-stone-600">
+                Arrastra imágenes aquí
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500">
-                PNG, JPG, WEBP (max {maxImages} images)
+              <p className="text-xs text-stone-400 mt-0.5">
+                o haz clic para seleccionar
               </p>
             </div>
-          </label>
+            <p className="text-xs text-stone-400 mt-1">
+              PNG, JPG, WEBP
+            </p>
+          </div>
         </div>
       )}
 
       {images.length > 0 && (
-        <div className="mt-4 grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-3">
           {images.map((img) => (
             <div key={img.id} className="relative group">
-              <img
-                src={img.preview}
-                alt="Reference"
-                className="w-full aspect-square object-cover rounded-lg"
-              />
+              <div className="aspect-square rounded-xl overflow-hidden bg-stone-100 shadow-sm">
+                <img
+                  src={img.preview}
+                  alt="Referencia"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               <button
                 onClick={() => removeImage(img.id)}
-                className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all shadow-sm"
               >
                 <svg
-                  className="w-4 h-4"
+                  className="w-3.5 h-3.5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
